@@ -1,6 +1,6 @@
 // Графики и калькулятор. Цвета и размеры берут из переменных css/style.css.
-import { D } from './dannye.js?v=a2e5e48f';
-import { naKg, mesyac, nol, dengi, chislo } from './raschet.js?v=a2e5e48f';
+import { D } from './dannye.js?v=543b6d1e';
+import { naKg, mesyac, nol, dengi, chislo } from './raschet.js?v=543b6d1e';
 
 const el = (teg, klass, tekst) => {
   const e = document.createElement(teg);
@@ -187,7 +187,9 @@ export function okupaemost(korob, tablica) {
     svg.addEventListener('pointercancel', skryt);
   };
 
-  let shirina = 0;
+  // Первый раз рисуем сразу: в фоновой вкладке браузер откладывает кадры
+  let shirina = Math.round(korob.clientWidth);
+  if (shirina) risuj();
   new ResizeObserver(() => {
     const w = Math.round(korob.clientWidth);
     if (w && w !== shirina) { shirina = w; requestAnimationFrame(risuj); }

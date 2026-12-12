@@ -1,8 +1,8 @@
 // Главная страница: собирает графики из цифр js/dannye.js и включает движение.
-import { D } from './dannye.js?v=a2e5e48f';
-import { chislo } from './raschet.js?v=a2e5e48f';
-import { polosy, pachka, zhiteli, komplekty, okupaemost, kalkulyator, podskazki } from './grafiki.js?v=a2e5e48f';
-import { tema, menyu, skrab } from './dvizhenie.js?v=a2e5e48f';
+import { D } from './dannye.js?v=543b6d1e';
+import { chislo } from './raschet.js?v=543b6d1e';
+import { polosy, pachka, zhiteli, komplekty, okupaemost, kalkulyator, podskazki } from './grafiki.js?v=543b6d1e';
+import { tema, menyu, skrab } from './dvizhenie.js?v=543b6d1e';
 
 const g = (imya) => document.querySelector(`[data-g="${imya}"]`);
 const desyat = (x) => chislo(x, 1);

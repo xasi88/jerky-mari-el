@@ -1,5 +1,5 @@
 // Расчёты финансового плана. Те же формулы, что в отчёте, раздел 11.
-import { D } from './dannye.js?v=a2e5e48f';
+import { D } from './dannye.js?v=543b6d1e';
 
 const okr = Math.round;
 const o = D.obshchee;
