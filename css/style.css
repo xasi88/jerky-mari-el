@@ -488,7 +488,7 @@ main, .podval { overflow-x: clip; }   /* наклейки при движени�
 .ris .ci.bol { font-size: 36px; } .ris .ci.sv-t { font-size: 30px; fill: var(--ris-sv); }
 .str-kompl .razdel { padding: 40px 0; }
 .str-kompl > main > .razdel:last-child { padding-bottom: 64px; }
-.str-kompl .kucha .krupno { font-size: 24px; }
+.str-kompl .kucha .krupno { font-size: 24px; } @media (min-width: 1080px) and (max-width: 1279px) { .str-kompl .kucha .krupno { font-size: 20px; } .str-kompl .kucha .nakl { padding: 20px; } }
 .t-spisok { display: grid; gap: 20px; }
 .t-ryad { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; text-decoration: none; transition: transform .2s var(--hod), box-shadow .2s var(--hod); }
 .t-ryad.nakl { padding: 16px; }
