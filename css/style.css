@@ -30,6 +30,14 @@
   --g-nejtr: #C9C2B4;             /* графики: остальное */
   --ten-pol: #FFC531;             /* тень наклейки на тёмной полосе */
   --fokus: #2F6FDE;
+  --ris-fon: #FFC531;             /* рисунки товаров: цвета одни в обеих темах */
+  --ris-kontur: #151515;
+  --ris-kr: #D5371F;
+  --ris-sv: #FFFFFF;
+  --ris-t: #4A453C;
+  --ris-s: #C9C2B4;
+  --ris-g: #8DB4F5;
+  --ris-z: #3FA796;
   --r: 16px;
   --r-m: 12px;
   --hod: cubic-bezier(0.22, 1, 0.36, 1);
@@ -471,6 +479,84 @@ main, .podval { overflow-x: clip; }   /* наклейки при движени�
 @media (max-width: 599px) { .str-otchet .znak { display: none; } .str-otchet .shapka .obertka { justify-content: flex-end; } }
 @media (min-width: 768px) { .otchet { padding: 40px 48px; } .otchet h1 { font-size: 36px; } .otchet h2 { font-size: 24px; } .otchet h3 { font-size: 20px; } }
 
+/* Комплект для дома: komplekt.html и tovar/ */
+.ris { display: grid; place-items: center; background: var(--ris-fon); border: 3px solid var(--kontur); border-radius: var(--r-m); overflow: hidden; }
+.ris svg { width: 100%; height: auto; padding: 4px; fill: none; stroke: var(--ris-kontur); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.ris .rk { fill: var(--ris-kr); } .ris .rb { fill: var(--ris-sv); } .ris .rt { fill: var(--ris-t); } .ris .rs { fill: var(--ris-s); } .ris .rg { fill: var(--ris-g); } .ris .rz { fill: var(--ris-z); }
+.ris .sv { stroke: var(--ris-sv); }
+.ris .ci { font: 800 20px Manrope, sans-serif; text-anchor: middle; fill: var(--ris-kontur); stroke: none; }
+.ris .ci.bol { font-size: 36px; } .ris .ci.sv-t { font-size: 30px; fill: var(--ris-sv); }
+.str-kompl .razdel { padding: 40px 0; }
+.str-kompl > main > .razdel:last-child { padding-bottom: 64px; }
+.str-kompl .kucha .krupno { font-size: 24px; }
+.t-spisok { display: grid; gap: 20px; }
+.t-ryad { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; text-decoration: none; transition: transform .2s var(--hod), box-shadow .2s var(--hod); }
+.t-ryad.nakl { padding: 16px; }
+.t-ryad:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ten); }
+.t-ryad:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ten); }
+.t-ryad:focus-visible { border-radius: var(--r); }
+.t-tekst { display: grid; gap: 4px; }
+.t-tekst strong { font-weight: 800; font-size: 18px; line-height: 1.25; text-wrap: balance; }
+.t-tekst span { font-weight: 600; font-size: 16px; line-height: 1.4; color: var(--tekst-2); }
+.t-ceny { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 359px) { .t-ceny .t-cena { padding: 8px; } .t-ceny .t-cena b { font-size: 16px; } }
+.t-cena { display: grid; gap: 2px; align-content: start; padding: 8px 12px; border: 2px solid var(--list-2); border-radius: 10px; }
+.t-cena span { font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--tekst-2); }
+.t-cena b { font-weight: 800; font-size: 18px; line-height: 1.3; }
+.t-cena.luchshe { border-color: var(--tekst); background: var(--tekst); color: var(--list); }
+.t-cena.luchshe span { color: inherit; }
+.t-cena small { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.t-kn { grid-column: 1 / -1; }
+.t-itogo { font-weight: 700; }
+.t-itogo b { font-weight: 800; }
+.t-h { font-size: 24px; }
+.t-h + p { margin-top: 12px; }
+.t-h3 { font: 800 20px/1.25 Manrope, sans-serif; letter-spacing: 0; margin-bottom: 8px; }
+.t-vtor { margin-top: 12px; }
+@media (min-width: 768px) {
+  .str-kompl .razdel { padding: 56px 0; }
+  .t-ryad { grid-template-columns: 136px minmax(0, 1fr) 320px; gap: 12px 24px; }
+  .t-ryad .ris { grid-row: 1 / 3; }
+  .t-tekst { grid-row: 1 / 3; grid-column: 2; }
+  .t-tekst strong { font-size: 20px; }
+  .t-ceny, .t-kn { grid-column: 3; }
+  .t-h { font-size: 30px; }
+}
+
+/* Страница товара */
+.tovar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 16px 0 64px; }
+.tovar > .ssylka { justify-self: start; margin-bottom: -24px; }
+.t-glav { display: grid; gap: 24px; align-items: center; }
+.ris.bolshoj { border-radius: var(--r); box-shadow: 6px 6px 0 var(--ten); max-width: 480px; background: var(--list) radial-gradient(var(--tochki) 1.6px, transparent 1.7px) 0 0 / 20px 20px; }
+:root[data-tema="temn"] .ris.bolshoj { background-color: var(--ris-fon); }
+.tovar h1 { font-size: 30px; }
+.tovar .pod { margin-top: 16px; font-weight: 600; font-size: 18px; line-height: 1.45; max-width: 600px; }
+.fakty { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 24px; }
+.fakty li { display: grid; gap: 2px; justify-items: start; align-content: start; }
+.fakty b { font-weight: 800; font-size: 20px; line-height: 1.25; }
+.fakty span:not(.metka) { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.fakty .metka { margin-top: 4px; }
+.t-sovp, .t-data { font-weight: 600; }
+.magaziny { display: grid; gap: 20px; margin: 20px 0; }
+.magazin { display: flex; flex-direction: column; gap: 8px; }
+.m-verh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 28px; }
+.magazin h3 { margin: 0; font-size: 20px; }
+.magazin .metka { margin: 0; }
+.magazin .krupno + p { margin: 0; font-size: 14px; font-weight: 600; }
+.magazin .knopka { margin-top: auto; }
+.m-ocenka { padding-bottom: 12px; }
+.magazin .m-ocenka b { font-weight: 800; }
+.tovar .setka { margin-top: 20px; align-items: stretch; }
+.sosedi { display: grid; gap: 16px; }
+.sosed { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; align-items: center; text-decoration: none; transition: transform .2s var(--hod), box-shadow .2s var(--hod); }
+.sosed.nakl { padding: 12px 16px; }
+.sosed:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ten); }
+.sosed:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ten); }
+.sosed small { display: block; font-size: 14px; font-weight: 600; }
+.sosed strong { font-weight: 800; line-height: 1.3; }
+@media (min-width: 620px) { .magaziny, .sosedi { grid-template-columns: 1fr 1fr; } .sosed.dal { grid-column: 2; } }
+@media (min-width: 900px) { .t-glav { grid-template-columns: 5fr 7fr; gap: 48px; } .tovar h1 { font-size: 36px; } .tovar { gap: 56px; } }
+
 /* Страница 404 */
 .str-404 main { display: grid; gap: 24px; justify-items: start; align-content: center; min-height: 100vh; padding: 48px 0; }
 .str-404 .nakl { transform: rotate(var(--ugol)); }
@@ -487,6 +573,6 @@ main, .podval { overflow-x: clip; }   /* наклейки при движени�
   .kp-s, .vybor button, .riski summary::after { transition: none; }
   .svezhij .g-stolb, .kalk-itog.tolchok { animation: none; }
   .kucha .nakl, .pervyj .vh { animation-name: tolko-vidno; animation-duration: .4s; }
-  .knopka, .kn-znachok, .polnoe a { transition: none; }
+  .knopka, .kn-znachok, .polnoe a, .t-ryad, .sosed { transition: none; }
   .lenta ul { transform: none; }
 }

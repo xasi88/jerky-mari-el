@@ -1,6 +1,6 @@
 // Графики и калькулятор. Цвета и размеры берут из переменных css/style.css.
-import { D } from './dannye.js?v=543b6d1e';
-import { naKg, mesyac, nol, dengi, chislo } from './raschet.js?v=543b6d1e';
+import { D } from './dannye.js?v=7ddd6dd0';
+import { naKg, mesyac, nol, dengi, chislo } from './raschet.js?v=7ddd6dd0';
 
 const el = (teg, klass, tekst) => {
   const e = document.createElement(teg);
